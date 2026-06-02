@@ -890,7 +890,7 @@
   <!-- ════════════════ HERO ════════════════ -->
   <section id="hero">
 
-    <video class="hero-video" autoplay muted loop playsinline preload="auto">
+    <video class="hero-video" muted loop playsinline preload="auto">
       <source src="images/hero_page_video.mp4" type="video/mp4">
     </video>
 
@@ -944,7 +944,7 @@
   <!-- ════════════════ ABOUT ════════════════ -->
   <section id="about" class="section-pad">
 
-    <video class="about-video" autoplay muted loop playsinline preload="auto">
+    <video class="about-video" muted loop playsinline preload="auto">
       <source src="videos/couching_video.mp4" type="video/mp4">
     </video>
 
@@ -972,19 +972,19 @@
       <div class="reveal" style="transition-delay: 0.1s;">
         <div class="stats-grid">
           <div class="stat-cell">
-            <div class="stat-v">500+</div>
+            <div class="stat-v count-up" data-target="500" data-suffix="+">0</div>
             <div class="stat-k">Members</div>
           </div>
           <div class="stat-cell accent-bg">
-            <div class="stat-v">12</div>
+            <div class="stat-v count-up" data-target="12" data-suffix="">0</div>
             <div class="stat-k">Coaches</div>
           </div>
           <div class="stat-cell">
-            <div class="stat-v">15+</div>
+            <div class="stat-v count-up" data-target="15" data-suffix="+">0</div>
             <div class="stat-k">Years</div>
           </div>
           <div class="stat-cell">
-            <div class="stat-v">4</div>
+            <div class="stat-v count-up" data-target="4" data-suffix="">0</div>
             <div class="stat-k">Programs</div>
           </div>
         </div>
@@ -1217,6 +1217,20 @@
         document.body.style.overflow = '';
       }
     });
+
+    // ── Video play/pause on section visibility ──
+    const bgVideos = document.querySelectorAll('.hero-video, .about-video');
+    const videoObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        const vid = e.target;
+        if (e.isIntersecting) {
+          vid.play();
+        } else {
+          vid.pause();
+        }
+      });
+    }, { threshold: 0.85 });
+    bgVideos.forEach(v => videoObserver.observe(v));
 
     // ── Count-up animation ──
     function animateCount(el) {
