@@ -479,6 +479,24 @@
       transform: translateX(5px);
     }
 
+    /* Boxing glove hover image */
+    .cr-glove {
+      position: absolute;
+      right: 48px;
+      top: 50%;
+      transform: translateY(-50%) translateX(60px) scaleX(-1);
+      width: 220px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 3;
+      transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+      filter: drop-shadow(0 0 24px oklch(40% 0.22 23 / 0.55));
+    }
+    .class-row:hover .cr-glove {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0) scaleX(-1);
+    }
+
     /* ─── CONTACT ─── */
     #contact {
       background: var(--bg-2);
@@ -1022,6 +1040,7 @@
               <span class="cr-tag">Conditioning</span>
             </div>
           </div>
+          <img class="cr-glove" src="images/glove.png" alt="" aria-hidden="true">
           <div class="cr-arrow">&#8594;</div>
         </a>
 
@@ -1039,6 +1058,7 @@
               <span class="cr-tag">Beginner Friendly</span>
             </div>
           </div>
+          <img class="cr-glove" src="images/glove.png" alt="" aria-hidden="true">
           <div class="cr-arrow">&#8594;</div>
         </a>
 
@@ -1057,6 +1077,7 @@
               <span class="cr-tag">Community</span>
             </div>
           </div>
+          <img class="cr-glove" src="images/glove.png" alt="" aria-hidden="true">
           <div class="cr-arrow">&#8594;</div>
         </a>
 
@@ -1075,6 +1096,7 @@
               <span class="cr-tag">Results Focused</span>
             </div>
           </div>
+          <img class="cr-glove" src="images/glove.png" alt="" aria-hidden="true">
           <div class="cr-arrow">&#8594;</div>
         </a>
 
